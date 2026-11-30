@@ -5,7 +5,7 @@ import sys
 def calcular_sha256(caminho: str) -> str:
     sha256 = hashlib.sha256()
     
-    with open(caminho, "+rb") as arquivo:
+    with open(caminho, "rb") as arquivo:
         while True:
             bloco = arquivo.read(8192)
             if not bloco:
@@ -26,7 +26,8 @@ def formatar_bytes(num_bytes: int) -> str:
 
 def escanear_pasta(pasta: str) -> None:
     if not os.path.isdir(pasta):
-        print(f"Erro: '{pasta}' não é umas pasta válida")
+        print(f"Erro: '{pasta}' não é uma pasta válida")
+        return
 
     nomes = sorted(os.listdir(pasta))
     arquivos = []
